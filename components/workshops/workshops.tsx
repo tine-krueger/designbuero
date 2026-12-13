@@ -12,7 +12,7 @@ const Workshops: FC<WorkshopsProps> = (props) => {
 		<div id={id} className={classNames(styles.container, className)}>
 			<Headline className={styles.headline} priority={2} priorityStyle={PriorityStyle.h1} text={'Workshops'} textColor={NGColor.petrol} />
 			<div className={classNames(styles.workshops)}>
-				{workshops ? (
+				{workshops && workshops.length > 0 ? (
 					workshops.map((workshop, index) => {
 						return <WorkShop key={index} {...workshop} />
 					})

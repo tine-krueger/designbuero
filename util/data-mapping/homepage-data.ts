@@ -167,7 +167,8 @@ export function mapHomeProps(data: IHomeWordpress): IHomeProps {
 					text: landingAboutMe.welcomeText ? landingAboutMe.welcomeText : null,
 			  }
 			: null,
-		workshop: events ? events.nodes[0] : null,
+		// no upcoming events -> nodes is empty; undefined is not allowed in getStaticProps
+		workshop: events?.nodes?.[0] ?? null,
 	}
 
 	return homeProps
